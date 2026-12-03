@@ -9,7 +9,7 @@
 <meta name="description" content="Websites, Onlineshops und Webanwendungen aus Leipzig für Selbstständige, Mittelstand und Start-ups. Festpreis vor Projektstart, ein fester Ansprechpartner.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.linua.de/">
-<meta name="theme-color" content="#FBF8F3">
+<meta name="theme-color" content="#0A0F1E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="LINUA">
@@ -25,7 +25,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/v2.css">
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/v3/hero-m-600.avif 600w, assets/img/v3/hero-m-900.avif 900w, assets/img/v3/hero-m-1200.avif 1200w" imagesizes="100vw" media="(max-width: 699px)" fetchpriority="high"><link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/v3/hero-960.avif 960w, assets/img/v3/hero-1600.avif 1600w, assets/img/v3/hero-2400.avif 2400w" imagesizes="100vw" media="(min-width: 700px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/v2.css"><link rel="stylesheet" href="assets/css/v3.css">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('linua-motion')==='off')document.documentElement.classList.add('no-motion')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.linua.de/#website", "url": "https://www.linua.de/", "name": "LINUA", "inLanguage": "de-DE"}, {"@type": "ProfessionalService", "@id": "https://www.linua.de/#studio", "name": "LINUA – Webdesign", "url": "https://www.linua.de/", "email": "hallo@linua.de", "founder": {"@type": "Person", "name": "Rony"}, "address": {"@type": "PostalAddress", "addressLocality": "Leipzig", "addressCountry": "DE"}, "areaServed": ["Leipzig", "Landkreis Leipzig", "Nordsachsen", "Deutschland"], "description": "Websites, Onlineshops und Webanwendungen aus Leipzig für Selbstständige, Mittelstand und Start-ups. Festpreis vor Projektstart, ein fester Ansprechpartner.", "slogan": "Wo aus Besuchern Kunden werden."}]}</script>
 </head>
@@ -106,16 +107,19 @@
   </div>
 </header><nav class="pagenav" aria-label="Auf dieser Seite" data-pagenav><ul><li><a href="#leistungen" data-c="blue">Leistungen</a></li><li><a href="#methode" data-c="red">Methode</a></li><li><a href="#arbeiten" data-c="ochre">Arbeiten</a></li><li><a href="#preise" data-c="violet">Preise</a></li><li><a href="#ablauf" data-c="green">Ablauf</a></li><li><a href="#fragen" data-c="ink">Check &amp; Fragen</a></li><li><a href="#kontakt" data-c="red">Kontakt</a></li></ul></nav>
 <main id="inhalt">
-<section class="hero world--aurora" aria-labelledby="start-h">
-  <span class="blob" aria-hidden="true"></span><span class="blob" aria-hidden="true"></span>
-  <div class="wrap hero__grid">
-    <div class="hero__text">
-      <p class="chip" data-c="red" data-enter style="--i: 0"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Webdesign und Entwicklung aus Leipzig</p>
-      <h1 class="h1" id="start-h" data-enter style="--i: 1">Websites, Shops und Web-Apps, die aus Besuchern Kunden machen.</h1>
+<section class="cine night" aria-labelledby="start-h" data-light>
+  <div class="cine__media" aria-hidden="true">
+    <picture class="cine__pic"><source media="(max-width: 699px)" type="image/avif" srcset="assets/img/v3/hero-m-600.avif 600w, assets/img/v3/hero-m-900.avif 900w, assets/img/v3/hero-m-1200.avif 1200w" sizes="100vw"><source media="(max-width: 699px)" type="image/webp" srcset="assets/img/v3/hero-m-600.webp 600w, assets/img/v3/hero-m-900.webp 900w, assets/img/v3/hero-m-1200.webp 1200w" sizes="100vw"><source type="image/avif" srcset="assets/img/v3/hero-960.avif 960w, assets/img/v3/hero-1600.avif 1600w, assets/img/v3/hero-2400.avif 2400w" sizes="100vw"><source type="image/webp" srcset="assets/img/v3/hero-960.webp 960w, assets/img/v3/hero-1600.webp 1600w, assets/img/v3/hero-2400.webp 2400w" sizes="100vw"><img src="assets/img/v3/hero-1600.webp" width="960" height="543" alt="" fetchpriority="high" decoding="async"></picture>
+    <video class="cine__video" muted playsinline loop preload="none" data-video="assets/media/hero"></video>
+  </div>
+  <div class="wrap cine__grid">
+    <div class="cine__text">
+      <p class="chip chip--glass" data-enter style="--i: 0"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Webdesign und Entwicklung aus Leipzig</p>
+      <h1 class="h1 cine__h" id="start-h" data-enter style="--i: 1">Websites, Shops und Web-Apps, die aus Besuchern Kunden machen.</h1>
       <p class="lead" data-enter style="--i: 2">Für Selbstständige, Mittelstand und Start-ups: individuell gestaltet, schnell geladen und so klar, dass Besucher sofort wissen, was sie tun sollen. Zum Festpreis, mit einem festen Ansprechpartner.</p>
       <div class="actions" data-enter style="--i: 3">
-        <a class="btn btn--red" href="kontakt.html"><span>Kostenloses Erstgespräch</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="check/index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg><span>Website prüfen</span></a>
+        <a class="btn btn--glow" href="kontakt.html" data-magnetic><span>Kostenloses Erstgespräch</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--glass" href="check/index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg><span>Website prüfen</span></a>
       </div>
       <ul class="trust" data-enter style="--i: 4">
         <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Festpreis vor Projektstart</li>
@@ -123,14 +127,36 @@
         <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Leipzig persönlich, bundesweit per Video</li>
       </ul>
     </div>
+  </div>
+  <nav class="wrap cine__cards" aria-label="Leistungen im Überblick" data-enter style="--i: 5">
+    <ul>
+      <li><a class="gcard3" href="leistungen.html#websites" data-c="blue" data-tilt>
+        <picture class="gcard3__img"><source type="image/avif" srcset="assets/img/v3/websites-640.avif 640w, assets/img/v3/websites-1100.avif 1100w" sizes="76px"><source type="image/webp" srcset="assets/img/v3/websites-640.webp 640w, assets/img/v3/websites-1100.webp 1100w" sizes="76px"><img src="assets/img/v3/websites-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture>
+        <span class="gcard3__body"><b>Websites</b><small>und Landingpages</small></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="gcard3" href="leistungen.html#shops" data-c="ochre" data-tilt>
+        <picture class="gcard3__img"><source type="image/avif" srcset="assets/img/v3/shops-640.avif 640w, assets/img/v3/shops-1100.avif 1100w" sizes="76px"><source type="image/webp" srcset="assets/img/v3/shops-640.webp 640w, assets/img/v3/shops-1100.webp 1100w" sizes="76px"><img src="assets/img/v3/shops-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture>
+        <span class="gcard3__body"><b>Onlineshops</b><small>verkaufen, liefern</small></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="gcard3" href="leistungen.html#anwendungen" data-c="green" data-tilt>
+        <picture class="gcard3__img"><source type="image/avif" srcset="assets/img/v3/webapps-640.avif 640w, assets/img/v3/webapps-1100.avif 1100w" sizes="76px"><source type="image/webp" srcset="assets/img/v3/webapps-640.webp 640w, assets/img/v3/webapps-1100.webp 1100w" sizes="76px"><img src="assets/img/v3/webapps-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture>
+        <span class="gcard3__body"><b>Web-Apps</b><small>und Schnittstellen</small></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+      <li><a class="gcard3" href="leistungen.html#sichtbarkeit" data-c="violet" data-tilt>
+        <picture class="gcard3__img"><source type="image/avif" srcset="assets/img/v3/sichtbarkeit-640.avif 640w, assets/img/v3/sichtbarkeit-1100.avif 1100w" sizes="76px"><source type="image/webp" srcset="assets/img/v3/sichtbarkeit-640.webp 640w, assets/img/v3/sichtbarkeit-1100.webp 1100w" sizes="76px"><img src="assets/img/v3/sichtbarkeit-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture>
+        <span class="gcard3__body"><b>Sichtbarkeit</b><small>und Betreuung</small></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="threshold" aria-hidden="true"><span class="threshold__line"></span><span class="threshold__dot"></span></div>
+</section>
 
+<section class="sec showcase" id="buehne" aria-labelledby="buehne-h">
+  <div class="wrap showcase__grid">
+    <div class="showcase__text" data-reveal="up">
+      <p class="chip" data-c="ochre"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-browser"/></svg>Projektbühne</p>
+      <h2 class="h2" id="buehne-h">So sehen Websites von LINUA aus</h2>
+      <p class="lead">Drei Konzeptprojekte für ausgedachte Betriebe: eine Kaffeerösterei, eine Tischlerei und eine Physiopraxis. Jedes zeigt in den ersten Sekunden, was es gibt, für wen und was man als Nächstes tun kann.</p>
+      <a class="link" href="projekte.html"><span>Alle Arbeiten ansehen</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+    </div>
     <div class="stage" data-rotator aria-roledescription="Bildwechsel" aria-label="Konzeptprojekte von LINUA">
       <div class="stage__bg" data-enter style="--i: 1" aria-hidden="true"></div>
-      <span class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rp1" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#rp1" textLength="276">Festpreis · schriftlich · vor dem Start · </textPath></text></svg><span class="ring__core"></span></span>
-      <svg class="ob ob--1 floaty" data-depth="34" aria-hidden="true"><use href="#ob-sphere"/></svg>
-      <svg class="ob ob--2 floaty" data-depth="-22" style="--r: 12deg; animation-delay: -2s" aria-hidden="true"><use href="#ob-torus"/></svg>
-      <svg class="ob ob--3 floaty" data-depth="26" style="animation-delay: -4s" aria-hidden="true"><use href="#ob-pill2"/></svg>
-      <svg class="st st--spark sp-a" data-depth="16" aria-hidden="true"><use href="#st-spark"/></svg><svg class="st st--spark sp-b" data-depth="-12" aria-hidden="true"><use href="#st-spark"/></svg>
       <div class="stage__win" data-enter style="--i: 2">
         <div class="win">
           <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span class="win__url">kornblau-kaffee.de</span></div>
@@ -207,13 +233,11 @@
 </section>
 
 <section class="sec" id="leistungen" aria-labelledby="leistungen-h" data-scene>
-  <svg class="ob floaty" data-depth="30" style="width: 110px; height: 110px; right: 6%; top: 90px" aria-hidden="true"><use href="#ob-cube"/></svg>
-  <span class="deco deco--dots" style="right: 4%; top: 64px; --dc: rgba(44,73,196,.25)" data-parallax=".06" aria-hidden="true"></span>
   <div class="wrap">
     <div class="sec__head" data-reveal="up">
       <p class="chip" data-c="blue"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Leistungen</p>
       <h2 class="h2" id="leistungen-h">Was wir für Sie bauen</h2>
-      <svg class="st st--squiggle" aria-hidden="true" focusable="false"><use href="#st-squiggle"/></svg>
+      
       <p class="lead">Vier Bereiche, eine Methode, ein Ansprechpartner. Wählen Sie, was Sie interessiert.</p>
     </div>
     <div data-tabs>
@@ -236,6 +260,7 @@
           </ul>
           <div class="panel__foot"><span class="price-pill num">ab 745 € <small>Festpreis</small></span><a class="link" href="leistungen.html#websites"><span>Mehr zu Websites</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
         </div>
+        <figure class="panel__img" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/websites-640.avif 640w, assets/img/v3/websites-1100.avif 1100w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/v3/websites-640.webp 640w, assets/img/v3/websites-1100.webp 1100w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/v3/websites-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture></figure>
         <div class="ill" aria-hidden="true">
           <svg viewBox="0 0 360 240"><rect x="6" y="14" width="256" height="182" rx="12" fill="#F4F6FD" stroke="#DCE2F6"/><path d="M6 26a12 12 0 0 1 12-12h232a12 12 0 0 1 12 12v10H6Z" fill="#E3E8FB"/><circle cx="20" cy="25" r="3.5" fill="#F08A6E"/><circle cx="31" cy="25" r="3.5" fill="#F2C25F"/><circle cx="42" cy="25" r="3.5" fill="#7FC79F"/>
             <rect class="a-up" style="--d: 0" x="24" y="56" width="124" height="14" rx="4" fill="#131A2B"/><rect class="a-up" style="--d: 0" x="24" y="76" width="100" height="14" rx="4" fill="#131A2B"/><rect class="a-up" style="--d: 1" x="24" y="100" width="110" height="7" rx="3.5" fill="#AEB4C6"/><rect class="a-up" style="--d: 1" x="24" y="112" width="84" height="7" rx="3.5" fill="#AEB4C6"/><rect class="a-up" style="--d: 2" x="24" y="130" width="70" height="22" rx="11" fill="#C8361B"/>
@@ -257,6 +282,7 @@
           </ul>
           <div class="panel__foot"><span class="price-pill">Festpreis <small>nach Anforderungsanalyse</small></span><a class="link" href="leistungen.html#shops"><span>Mehr zu Shops</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
         </div>
+        <figure class="panel__img" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/shops-640.avif 640w, assets/img/v3/shops-1100.avif 1100w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/v3/shops-640.webp 640w, assets/img/v3/shops-1100.webp 1100w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/v3/shops-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture></figure>
         <div class="ill" aria-hidden="true">
           <svg viewBox="0 0 360 240"><rect x="8" y="10" width="200" height="220" rx="14" fill="#FFF9EF" stroke="#F1E2C4"/><rect class="a-up" style="--d: 0" x="24" y="26" width="168" height="110" rx="10" fill="#FCEFD8"/><path class="a-up" style="--d: 1" d="M80 112c0-26 14-46 28-46s28 20 28 46Z" fill="#E5A33B"/><rect class="a-up" style="--d: 1" x="96" y="56" width="24" height="12" rx="4" fill="#131A2B"/><rect class="a-up" style="--d: 2" x="24" y="150" width="120" height="10" rx="5" fill="#131A2B"/><rect class="a-up" style="--d: 2" x="24" y="168" width="70" height="8" rx="4" fill="#AEB4C6"/><rect class="a-up" style="--d: 3" x="24" y="190" width="168" height="26" rx="13" fill="#131A2B"/><rect class="a-up" style="--d: 3" x="72" y="200" width="72" height="6" rx="3" fill="#fff"/>
             <g class="a-up" style="--d: 2"><rect x="226" y="30" width="126" height="64" rx="12" fill="#fff" stroke="#F1E2C4"/><rect x="240" y="46" width="60" height="8" rx="4" fill="#131A2B"/><rect x="240" y="62" width="44" height="7" rx="3.5" fill="#AEB4C6"/><rect x="306" y="56" width="32" height="20" rx="10" fill="#1B7656"/></g>
@@ -277,6 +303,7 @@
           </ul>
           <div class="panel__foot"><span class="price-pill">Festpreis <small>je Projektphase</small></span><a class="link" href="leistungen.html#anwendungen"><span>Mehr zu Web-Apps</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
         </div>
+        <figure class="panel__img" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/webapps-640.avif 640w, assets/img/v3/webapps-1100.avif 1100w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/v3/webapps-640.webp 640w, assets/img/v3/webapps-1100.webp 1100w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/v3/webapps-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture></figure>
         <div class="ill" aria-hidden="true">
           <svg viewBox="0 0 360 240"><rect x="6" y="8" width="348" height="224" rx="14" fill="#F5F8F6" stroke="#D8E8DF"/><rect x="6" y="8" width="70" height="224" rx="14" fill="#131A2B"/><rect x="20" y="28" width="30" height="8" rx="4" fill="#C8361B"/><rect x="20" y="52" width="40" height="7" rx="3.5" fill="#3A4560"/><rect x="20" y="70" width="34" height="7" rx="3.5" fill="#3A4560"/><rect x="20" y="88" width="42" height="7" rx="3.5" fill="#5FD0A3"/><rect x="20" y="106" width="30" height="7" rx="3.5" fill="#3A4560"/>
             <g class="a-up" style="--d: 0"><rect x="92" y="24" width="78" height="46" rx="10" fill="#fff"/><rect x="104" y="36" width="36" height="9" rx="4" fill="#1B7656"/><rect x="104" y="52" width="50" height="6" rx="3" fill="#D8E8DF"/></g>
@@ -299,6 +326,7 @@
           </ul>
           <div class="panel__foot"><span class="price-pill num">ab 25 € <small>im Monat</small></span><a class="link" href="leistungen.html#sichtbarkeit"><span>Mehr zu Sichtbarkeit</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>
         </div>
+        <figure class="panel__img" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/sichtbarkeit-640.avif 640w, assets/img/v3/sichtbarkeit-1100.avif 1100w" sizes="(min-width: 960px) 46vw, 100vw"><source type="image/webp" srcset="assets/img/v3/sichtbarkeit-640.webp 640w, assets/img/v3/sichtbarkeit-1100.webp 1100w" sizes="(min-width: 960px) 46vw, 100vw"><img src="assets/img/v3/sichtbarkeit-1100.webp" width="640" height="425" alt="" loading="lazy" decoding="async"></picture></figure>
         <div class="ill" aria-hidden="true">
           <svg viewBox="0 0 360 240"><rect x="8" y="10" width="220" height="34" rx="17" fill="#fff" stroke="#DCD2F6"/><circle cx="30" cy="27" r="7" fill="none" stroke="#6544C4" stroke-width="2.4"/><path d="m35 32 5 5" stroke="#6544C4" stroke-width="2.4" stroke-linecap="round"/><rect x="48" y="22" width="110" height="9" rx="4.5" fill="#D9D2EE"/>
             <g class="a-up" style="--d: 0"><rect x="8" y="58" width="220" height="62" rx="12" fill="#fff" stroke="#6544C4" stroke-width="2"/><rect x="22" y="72" width="120" height="9" rx="4.5" fill="#6544C4"/><rect x="22" y="88" width="170" height="6" rx="3" fill="#C9CEDD"/><path d="M22 106l3 6 6 .6-4.6 4 1.4 6.4L22 119l-5.8 3 1.4-6.4-4.6-4 6-.6Z" fill="#E5A33B" transform="translate(4 -6) scale(.7)"/><rect x="40" y="101" width="60" height="6" rx="3" fill="#E5A33B" opacity=".5"/></g>
@@ -312,9 +340,7 @@
   </div>
 </section>
 
-<section class="sec world--navy" id="methode" aria-labelledby="methode-h" data-scene>
-  <svg class="ob floaty" data-depth="24" style="width: 90px; height: 90px; right: 5%; top: 60px" aria-hidden="true"><use href="#ob-sphere"/></svg>
-  <svg class="st st--spark" data-depth="-14" style="position: absolute; left: 46%; top: 80px; width: 34px; height: 34px" aria-hidden="true"><use href="#st-spark"/></svg>
+<section class="sec night" id="methode" data-light aria-labelledby="methode-h" data-scene>
   <div class="wrap">
     <div class="sec__head" data-reveal="up">
       <p class="chip" data-c="red"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>Die Methode</p>
@@ -328,7 +354,6 @@
         <button class="qcard" type="button" data-c="red" data-hl="3" data-hl-for="cmp" data-reveal="left"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg><em>Handeln</em><b>Was tue ich jetzt?</b><span>Ein nächster Schritt, den man auf dem Handy mit dem Daumen erreicht.</span></button>
       </div>
       <figure data-reveal="right" style="position: relative">
-        <p class="hand" style="right: 8%; top: -46px; color: #fff; transform: rotate(3deg)" aria-hidden="true"><span>Regler ziehen</span><svg class="st st--arrow" aria-hidden="true" focusable="false"><use href="#st-arrow"/></svg></p>
         <div class="cmp__legend" aria-hidden="true"><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-left"/></svg>Vorher</span><span>Nachher<svg class="i" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></span></div>
         <div class="cmp" id="cmp" data-compare>
           <div class="cmp__layer">
@@ -396,9 +421,8 @@
 
 <div class="marquee bigtype" aria-hidden="true"><div class="marquee__in"><span>Festpreis</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Ein Ansprechpartner</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Handgebaut</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Aus Leipzig</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Festpreis</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Ein Ansprechpartner</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Handgebaut</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg><span>Aus Leipzig</span><svg class="st st--spark" aria-hidden="true" focusable="false"><use href="#st-spark"/></svg></div></div>
 
-<section class="sec world--violet" id="preise" aria-labelledby="preise-h" data-scene>
-  <svg class="ob floaty" data-depth="28" style="width: 120px; height: 120px; left: -30px; bottom: 60px" aria-hidden="true"><use href="#ob-torus"/></svg>
-  <svg class="ob floaty" data-depth="-20" style="width: 80px; height: 80px; right: 4%; top: 40px; animation-delay: -3s" aria-hidden="true"><use href="#ob-pill"/></svg>
+<section class="sec night night--plinths" id="preise" data-light aria-labelledby="preise-h" data-scene>
+  <div class="night__bg" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/stufen-960.avif 960w, assets/img/v3/stufen-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/img/v3/stufen-960.webp 960w, assets/img/v3/stufen-1600.webp 1600w" sizes="100vw"><img src="assets/img/v3/stufen-1600.webp" width="960" height="543" alt="" loading="lazy" decoding="async"></picture></div>
   <div class="wrap" data-tabs>
     <div class="sec__head sec__head--split" data-reveal="up">
       <div style="display: grid; gap: 16px">
@@ -452,14 +476,14 @@
   </div>
 </section>
 
-<section class="sec world--mint" id="ablauf" aria-labelledby="ablauf-h" data-scene>
-  <svg class="ob floaty" data-depth="26" style="width: 96px; height: 96px; right: 6%; top: 70px" aria-hidden="true"><use href="#ob-cone"/></svg>
+<section class="sec sec--paper2" id="ablauf" aria-labelledby="ablauf-h" data-scene>
   <div class="wrap">
     <div class="sec__head" data-reveal="up">
       <p class="chip" data-c="green"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Ablauf</p>
       <h2 class="h2" id="ablauf-h">In fünf Schritten zu Ihrer neuen Website</h2>
       <p class="lead">Sie wissen jederzeit, was als Nächstes passiert und was wir von Ihnen brauchen.</p>
     </div>
+    <figure class="pano" data-reveal="mask" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/weg-1200.avif 1200w, assets/img/v3/weg-2000.avif 2000w" sizes="(min-width: 1240px) 1240px, 100vw"><source type="image/webp" srcset="assets/img/v3/weg-1200.webp 1200w, assets/img/v3/weg-2000.webp 2000w" sizes="(min-width: 1240px) 1240px, 100vw"><img src="assets/img/v3/weg-2000.webp" width="1200" height="514" alt="" loading="lazy" decoding="async"></picture></figure>
     <ol class="flow" data-flow>
       <li data-c="blue"><span class="flow__ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span><small>Schritt 1</small><b>Erstgespräch</b><p>30 Minuten, kostenlos – per Video oder in Leipzig.</p></li>
       <li data-c="green"><span class="flow__ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-file"/></svg></span><small>Schritt 2</small><b>Konzept und Festpreis</b><p>Seitenplan, Zeitplan und Preis schriftlich. Bis hier ohne Kosten.</p></li>
@@ -474,7 +498,6 @@
 <section class="sec" id="fragen" aria-label="Schwellen-Check und häufige Fragen">
   <div class="wrap bento">
     <div class="gcard" data-reveal="scale" data-observe style="overflow: visible">
-      <svg class="ob floaty" style="width: 84px; height: 84px; right: -18px; top: -26px" aria-hidden="true"><use href="#ob-pill"/></svg>
       <p class="chip" style="background: rgba(255,255,255,.14); color: #fff"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg>Schwellen-Check</p>
       <h2 class="h2">Wie gut ist Ihre Website?</h2>
       <p>Neun Fragen, Ergebnis sofort – ohne Anmeldung. Sie sehen, wo Besucher bei Ihnen hängen bleiben.</p>
@@ -500,12 +523,11 @@
   </div>
 </section>
 
-<section class="sec contact world--peach" id="kontakt" aria-labelledby="kontakt-h" data-scene>
-  <span class="blob" style="--bs: 300px; --bc: var(--butter); --bo: .55; right: -80px; top: -60px" aria-hidden="true"></span>
-  <svg class="ob floaty" data-depth="30" style="width: 100px; height: 100px; left: 46%; bottom: 40px" aria-hidden="true"><use href="#ob-sphere"/></svg>
+<section class="sec contact night night--door" id="kontakt" data-light aria-labelledby="kontakt-h" data-scene>
+  <div class="night__bg night__bg--door" aria-hidden="true"><picture><source type="image/avif" srcset="assets/img/v3/tuer-960.avif 960w, assets/img/v3/tuer-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/img/v3/tuer-960.webp 960w, assets/img/v3/tuer-1600.webp 1600w" sizes="100vw"><img src="assets/img/v3/tuer-1600.webp" width="960" height="543" alt="" loading="lazy" decoding="async"></picture><video class="night__video" muted playsinline loop preload="none" data-video="assets/media/tuer"></video></div>
   <div class="wrap contact__grid">
     <div class="contact__text" data-reveal="left">
-      <p class="chip" data-c="red" style="background: #fff"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Kontakt</p>
+      <p class="chip" data-c="red"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Kontakt</p>
       <h2 class="h2" id="kontakt-h">Erzählen Sie uns von Ihrem Vorhaben.</h2>
       <p class="lead">Drei Angaben genügen. Unverbindlich und kostenlos.</p>
       <ol class="next">
@@ -516,7 +538,7 @@
       <div class="person"><span class="person__av" aria-hidden="true">R</span><div><b>Rony</b><span>Gründer und Ihr Ansprechpartner</span><br><a href="mailto:hallo@linua.de">hallo@linua.de</a></div></div>
     </div>
     <div class="formcard" data-reveal="right">
-      <span class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rp2" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#rp2" textLength="276">Antwort in zwei Werktagen · persönlich · </textPath></text></svg><span class="ring__core"></span></span>
+      <span class="ring" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="rp1" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#rp1" textLength="276">Antwort in zwei Werktagen · persönlich · </textPath></text></svg><span class="ring__core"></span></span>
       <form class="form" action="mailto:hallo@linua.de?subject=Projektanfrage" method="post" enctype="text/plain" novalidate data-inbox="https://cypzmrogwltxksimadpn.supabase.co/rest/v1/zentrale_inbox" data-key="sb_publishable_Yu05MU7GprLn_WnLR_L3YQ_6nocdpAm" data-mail="hallo@linua.de" data-response="innerhalb von zwei Werktagen">
         <input type="hidden" name="projekt" value="Kurzanfrage (Startseite)">
         <div class="field" data-f="k-name"><label for="k-name">Ihr Name</label><input id="k-name" name="name" autocomplete="name" required data-msg="Bitte nennen Sie Ihren Namen."></div>
@@ -625,6 +647,6 @@
     <ul><li><button class="ft__motion" type="button" data-motion-toggle aria-pressed="false">Animationen pausieren</button></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="zentrale/" rel="nofollow">Agentur-Zentrale</a></li></ul>
   </div>
 </footer><nav class="tabbar" aria-label="Schnellzugriff" data-tabbar><ul><li><a href="index.html" aria-current="page"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><span>Start</span></a></li><li><a href="leistungen.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg><span>Leistungen</span></a></li><li><a href="preise.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-euro"/></svg><span>Preise</span></a></li><li><a href="check/index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gauge"/></svg><span>Prüfen</span></a></li><li><a href="kontakt.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>Kontakt</span></a></li></ul></nav><dialog class="palette" id="palette" aria-label="Seite durchsuchen" data-palette data-index="assets/search.json" data-root=""><div class="palette__in"><div class="palette__field"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input type="search" placeholder="Wonach suchen Sie? Zum Beispiel Preise, Shop, Dauer" aria-label="Suchbegriff" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" data-palette-input><kbd>Esc</kbd></div><ul class="palette__list" id="palette-list" role="listbox" aria-label="Ergebnisse" data-palette-list></ul><p class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>Enter</kbd> öffnen</span></p></div></dialog>
-<script src="assets/js/v2.js" defer></script>
+<script src="assets/js/v2.js" defer></script><script src="assets/js/v3.js" defer></script>
 </body>
 </html>

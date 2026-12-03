@@ -1,6 +1,6 @@
 """Bilder und Videos für das Design „Nacht & Papier“ aufbereiten.
 
-Aufruf:  python3 tools/v3img.py <Quellordner>          echte Dateien (PNG/MP4 von Higgsfield)
+Aufruf:  python3 tools/v3img.py <Quellordner>          echte Dateien (PNG/MP4)
          python3 tools/v3img.py --platzhalter          Platzhalter zum Testen des Layouts
 
 Die Quelldateien werden über die Auftragskennung im Dateinamen zugeordnet (siehe MAP).
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "src/static/assets/img/v3"
 MEDIA = ROOT / "src/static/assets/media"
 
-# Kennung (Anfang der Higgsfield-Auftragsnummer) -> Name, Seitenverhältnis, Breiten
+# Kennung (Anfang der Auftragsnummer im Dateinamen) -> Name, Seitenverhältnis, Breiten
 MAP = {
     "eddfba86": ("hero", 16 / 9, (960, 1600, 2400)),
     "3f8c9795": ("hero-m", 3 / 4, (600, 900, 1200)),
