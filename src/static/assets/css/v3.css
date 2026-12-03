@@ -331,9 +331,10 @@ body { background: var(--paper); }
   .pano { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 699px) {
-  .cine { min-height: 0; padding-top: 44vw; }
+  .cine { min-height: 0; padding-top: 92vw; }
+  .cine__media { inset: 0 0 auto 0; height: 124vw; }
   .cine__pic img, .cine__video { object-position: 50% 100%; }
-  .cine__media::after { background: linear-gradient(180deg, rgba(10,15,30,.2) 0%, rgba(10,15,30,.55) 30%, rgba(10,15,30,.92) 62%, var(--night) 100%); }
+  .cine__media::after { background: linear-gradient(180deg, rgba(10,15,30,.35) 0%, transparent 16%, transparent 64%, rgba(10,15,30,.88) 86%, var(--night) 100%); }
   .cine__cards ul { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
   .cine__cards ul::-webkit-scrollbar { display: none; }
   .cine__cards li { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }

@@ -60,7 +60,7 @@
   /* Video-Schleifen: erst nach dem Laden, nur bei voller Bewegung und ohne Datensparmodus */
   const vids = $$("video[data-video]");
   const conn = navigator.connection || {};
-  const allowVideo = () => !calm() && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
+  const allowVideo = () => innerWidth >= 700 && !calm() && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType || "");
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       const v = en.target;
@@ -69,7 +69,7 @@
     });
   }, { rootMargin: "120px 0px" }) : null;
   function load(v) {
-    const w = innerWidth >= 900 ? 1280 : 854;
+    const w = innerWidth >= 1000 ? 1280 : 854;
     v.src = `${v.dataset.video}-${w}.mp4`;
     v.addEventListener("playing", () => v.classList.add("is-playing"), { once: true });
     v.addEventListener("error", () => { v.removeAttribute("src"); v.remove(); }, { once: true });

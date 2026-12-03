@@ -77,6 +77,14 @@ def picture(name, sizes="100vw", cls="", eager=False, alt=""):
             f'<img src="{{{{root}}}}assets/img/v3/{name}-{mid}.webp" width="{w0}" height="{h0}" alt="{html.escape(alt)}" {load}></picture>')
 
 
+def preload(name, sizes, media=""):
+    """<link rel=preload> für das wichtigste Bild der Seite (AVIF), damit es parallel zum CSS lädt."""
+    widths = sorted(int(p.stem.rsplit("-", 1)[1]) for p in V3IMG.glob(f"{name}-*.avif") if p.stem.rsplit("-", 1)[0] == name)
+    srcset = ", ".join(f"{{root}}assets/img/v3/{name}-{w}.avif {w}w" for w in widths)
+    m = f' media="{media}"' if media else ""
+    return f'<link rel="preload" as="image" type="image/avif" imagesrcset="{srcset}" imagesizes="{sizes}"{m} fetchpriority="high">'
+
+
 def fill(text, extra):
     # {{img:name|sizes|klasse|eager|Alternativtext}}
     def img(m):
@@ -294,6 +302,12 @@ def page(meta, body, root, prod):
         else:
             deco = ""
         body = re.sub(r'(<section class="phero"[^>]*>)', lambda m: m.group(1).replace("<section ", "<section data-scene data-light ") + deco, body, count=1)
+    pre = ""
+    if '<picture class="cine__pic">' in body:
+        pre = preload("hero-m", "100vw", "(max-width: 699px)") + preload("hero", "100vw", "(min-width: 700px)")
+    elif v2 and meta.get("img") and 'class="phero"' in body:
+        pre = preload(meta["img"], "(min-width: 960px) 56vw, 100vw")
+    pre = pre.replace("{root}", root)
     theme = "#0A0F1E" if v2 else ("#5E302D" if meta.get("theme") == "dark" else "#F6F6F3")
     css = "v2.css" if v2 else "site.css"
     js = "v2.js" if v2 else "site.js"
@@ -329,6 +343,7 @@ def page(meta, body, root, prod):
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{root}site.webmanifest">
 <link rel="preload" href="{root}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+{pre}
 <link rel="stylesheet" href="{root}assets/css/{css}">{f'<link rel="stylesheet" href="{root}assets/css/v3.css">' if v2 else ""}
 <script>{JS_FLAG}</script>
 {jsonld(meta, url)}
