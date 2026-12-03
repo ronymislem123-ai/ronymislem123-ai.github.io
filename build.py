@@ -62,13 +62,26 @@ def ring(txt):
 V3IMG = SRC / "static/assets/img/v3"
 
 
+def webp_size(path):
+    """Breite und Höhe einer WebP-Datei ohne Fremdpakete (VP8, VP8L, VP8X)."""
+    b = path.read_bytes()[:40]
+    kind = b[12:16]
+    if kind == b"VP8 ":
+        return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+    if kind == b"VP8L":
+        v = int.from_bytes(b[21:25], "little")
+        return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+    if kind == b"VP8X":
+        return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    sys.exit(f"Unbekanntes WebP-Format: {path.name}")
+
+
 def picture(name, sizes="100vw", cls="", eager=False, alt=""):
     """<picture> mit AVIF und WebP in allen vorhandenen Breiten (Bilder aus tools/v3img.py)."""
     widths = sorted(int(p.stem.rsplit("-", 1)[1]) for p in V3IMG.glob(f"{name}-*.avif") if p.stem.rsplit("-", 1)[0] == name)
     if not widths:
         sys.exit(f"Bild fehlt: {name} (tools/v3img.py ausführen)")
-    from PIL import Image
-    w0, h0 = Image.open(V3IMG / f"{name}-{widths[0]}.webp").size
+    w0, h0 = webp_size(V3IMG / f"{name}-{widths[0]}.webp")
     mid = widths[min(1, len(widths) - 1)]
     src = lambda ext: ", ".join(f"{{{{root}}}}assets/img/v3/{name}-{w}.{ext} {w}w" for w in widths)
     load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
