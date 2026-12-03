@@ -59,7 +59,38 @@ def ring(txt):
             f'<text><textPath href="#rp{n}" textLength="276">{html.escape(txt)}</textPath></text></svg><span class="ring__core"></span></span>')
 
 
+V3IMG = SRC / "static/assets/img/v3"
+
+
+def picture(name, sizes="100vw", cls="", eager=False, alt=""):
+    """<picture> mit AVIF und WebP in allen vorhandenen Breiten (Bilder aus tools/v3img.py)."""
+    widths = sorted(int(p.stem.rsplit("-", 1)[1]) for p in V3IMG.glob(f"{name}-*.avif") if p.stem.rsplit("-", 1)[0] == name)
+    if not widths:
+        sys.exit(f"Bild fehlt: {name} (tools/v3img.py ausführen)")
+    from PIL import Image
+    w0, h0 = Image.open(V3IMG / f"{name}-{widths[0]}.webp").size
+    mid = widths[min(1, len(widths) - 1)]
+    src = lambda ext: ", ".join(f"{{{{root}}}}assets/img/v3/{name}-{w}.{ext} {w}w" for w in widths)
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<picture{f" class={chr(34)}{cls}{chr(34)}" if cls else ""}><source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
+            f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">'
+            f'<img src="{{{{root}}}}assets/img/v3/{name}-{mid}.webp" width="{w0}" height="{h0}" alt="{html.escape(alt)}" {load}></picture>')
+
+
 def fill(text, extra):
+    # {{img:name|sizes|klasse|eager|Alternativtext}}
+    def img(m):
+        parts = (m.group(1).split("|") + ["", "", "", ""])[:5]
+        return picture(parts[0], parts[1] or "100vw", parts[2], parts[3] == "eager", parts[4])
+    text = re.sub(r"\{\{img:([^}]+)\}\}", img, text)
+    # {{cine:breit|hoch}} – Bühnenbild mit eigenem Ausschnitt fürs Handy
+    def cine(m):
+        wide, tall = m.group(1).split("|")
+        a = picture(wide, "100vw", eager=True)
+        b = picture(tall, "100vw", eager=True)
+        mob = "".join(f'<source media="(max-width: 699px)"{x}' for x in re.findall(r'<source(.*?>)', b))
+        return a.replace("<picture>", '<picture class="cine__pic">' + mob, 1)
+    text = re.sub(r"\{\{cine:([^}]+)\}\}", cine, text)
     text = re.sub(r"\{\{i:([a-z0-9-]+)\}\}", lambda m: ICON.format(m.group(1)), text)
     text = re.sub(r"\{\{s:([a-z0-9-]+)\}\}", lambda m: f'<svg class="st st--{m.group(1)}" aria-hidden="true" focusable="false"><use href="#{m.group(1) if m.group(1).startswith("ob-") else "st-" + m.group(1)}"/></svg>', text)
     text = re.sub(r"\{\{ring:([^}]+)\}\}", lambda m: ring(m.group(1)), text)
@@ -257,13 +288,13 @@ def page(meta, body, root, prod):
     desc = html.escape(meta["description"])
     v2 = meta.get("v") == 2
     if v2 and '<section class="phero"' in body:
-        objs = {"blue": ("ob-torus", "ob-pill"), "ochre": ("ob-pill", "ob-sphere"), "green": ("ob-cone", "ob-torus"),
-                "violet": ("ob-cube", "ob-pill2"), "red": ("ob-sphere", "ob-cube"), "ink": ("ob-torus", "ob-sphere")}[meta.get("c", "red")]
-        deco = (f'<div class="deco3d" aria-hidden="true"><svg class="ob ob--a" data-depth="26"><use href="#{objs[0]}"/></svg>'
-                f'<svg class="ob ob--b" data-depth="-18"><use href="#{objs[1]}"/></svg><svg class="st st--spark sp1" data-depth="12"><use href="#st-spark"/></svg>'
-                f'<svg class="st st--spark sp2" data-depth="-10"><use href="#st-spark"/></svg></div>')
-        body = re.sub(r'(<section class="phero"[^>]*>)', lambda m: m.group(1).replace("<section ", "<section data-scene ") + deco, body, count=1)
-    theme = "#FBF8F3" if v2 else ("#5E302D" if meta.get("theme") == "dark" else "#F6F6F3")
+        if meta.get("img"):
+            art = picture(meta["img"], "(min-width: 960px) 56vw, 100vw", eager=True).replace("{{root}}", root)
+            deco = f'<div class="phero__img" aria-hidden="true">{art}</div>'
+        else:
+            deco = ""
+        body = re.sub(r'(<section class="phero"[^>]*>)', lambda m: m.group(1).replace("<section ", "<section data-scene data-light ") + deco, body, count=1)
+    theme = "#0A0F1E" if v2 else ("#5E302D" if meta.get("theme") == "dark" else "#F6F6F3")
     css = "v2.css" if v2 else "site.css"
     js = "v2.js" if v2 else "site.js"
     top = (ICONS + header2(meta, root) + pagenav(meta)) if v2 else (header(meta, root) + spur(meta))
@@ -298,7 +329,7 @@ def page(meta, body, root, prod):
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="manifest" href="{root}site.webmanifest">
 <link rel="preload" href="{root}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/css/{css}">
+<link rel="stylesheet" href="{root}assets/css/{css}">{f'<link rel="stylesheet" href="{root}assets/css/v3.css">' if v2 else ""}
 <script>{JS_FLAG}</script>
 {jsonld(meta, url)}
 </head>
@@ -309,7 +340,7 @@ def page(meta, body, root, prod):
 {body}
 </main>
 {foot}
-<script src="{root}assets/js/{js}" defer></script>
+<script src="{root}assets/js/{js}" defer></script>{f'<script src="{root}assets/js/v3.js" defer></script>' if v2 else ""}
 </body>
 </html>
 '''
@@ -387,6 +418,9 @@ def main():
     (DIST / "assets" / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nDisallow: /zentrale/\n\nSitemap: {SITE['url']}/sitemap.xml\n", encoding="utf-8")
     problems = check(DIST, built)
+    for marker in ("assets/img/v3/PLATZHALTER", "assets/media/PLATZHALTER"):
+        if (DIST / marker).exists():
+            problems.append(f"{marker}: noch Platzhalter statt echter Bilder bzw. Videos")
     print(f"{len(built)} Seiten gebaut → {DIST}")
     for p in problems:
         print("  Problem:", p)
