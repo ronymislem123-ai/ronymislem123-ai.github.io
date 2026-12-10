@@ -47,6 +47,28 @@
     lastY = y;
   });
 
+  /* ---------- Untermenüs (Desktop) ---------- */
+  const ddBtns = $$('.dd-btn');
+  const closeDD = except => ddBtns.forEach(b => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  ddBtns.forEach(b => {
+    const li = b.closest('.dd'); let tm;
+    b.addEventListener('click', () => { const o = b.getAttribute('aria-expanded') !== 'true'; closeDD(b); b.setAttribute('aria-expanded', String(o)); });
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      li.addEventListener('mouseenter', () => { clearTimeout(tm); closeDD(b); b.setAttribute('aria-expanded', 'true'); });
+      li.addEventListener('mouseleave', () => { tm = setTimeout(() => b.setAttribute('aria-expanded', 'false'), 180); });
+    }
+    li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) b.setAttribute('aria-expanded', 'false'); });
+    li.addEventListener('keydown', e => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeDD(); });
+
+  /* ---------- Vergleichsregler Sommer/Winter ---------- */
+  $$('[data-compare]').forEach(c => {
+    const r = c.querySelector('[data-compare-range]');
+    const set = () => c.style.setProperty('--pos', r.value + '%');
+    r.addEventListener('input', set); set();
+  });
+
   /* ---------- Mehr-Blatt (Handy) ---------- */
   const menuBtn = document.querySelector('.menu-btn');
   const scrim = document.querySelector('[data-scrim]');
