@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://www.linua.de/vorschau/koshytta-gj5ymv/sitemap.xml
